@@ -1,0 +1,83 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>CHESS · Шахматы для двоих</title>
+  <meta name="theme-color" content="#f8f7f1">
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="/style.css">
+  <script type="module" src="/app.js"></script>
+</head>
+<body>
+  <header>
+    <div class="brand"><span id="logo"></span>CHESS</div>
+    <div class="tools">
+      <span class="connection" id="connection" hidden></span>
+      <button class="plain" id="rulesBtn"><svg viewBox="0 0 24 24"><path d="M12 6Q7 3 2 5V19Q7 17 12 20Q17 17 22 19V5Q17 3 12 6V20"/></svg>Правила</button>
+    </div>
+  </header>
+  <main>
+    <div id="board" aria-label="Шахматная доска" role="group"></div>
+    <section id="lobby">
+      <h1>Шахматы<br><em>для двоих</em></h1>
+      <p class="intro">Создайте комнату и отправьте код другу.</p>
+      <fieldset>
+        <legend>Ходов за серию</legend>
+        <div class="modes">
+          <label><input type="radio" name="limit" value="1"><span>1 ход</span></label>
+          <label><input type="radio" name="limit" value="5"><span>5 ходов</span></label>
+          <label><input type="radio" name="limit" value="0" checked><span><b>∞</b> Без лимита</span></label>
+        </div>
+      </fieldset>
+      <button class="primary" id="create"><svg viewBox="0 0 24 24"><path d="M12 4V20M4 12H20"/></svg>Создать игру</button>
+      <div class="separator">или войдите по коду</div>
+      <form id="join">
+        <input id="code" aria-label="Код комнаты" placeholder="Код комнаты" maxlength="6" autocapitalize="characters" autocomplete="off" spellcheck="false" required>
+        <button class="secondary">Войти<svg viewBox="0 0 24 24"><path d="M4 12H20M14 6L20 12L14 18"/></svg></button>
+      </form>
+    </section>
+    <section id="game" hidden>
+      <div class="room">
+        <div class="roomLabel">Код комнаты</div>
+        <button id="copy" aria-label="Скопировать код комнаты"><span id="roomCode"></span><svg viewBox="0 0 24 24"><rect x="8" y="8" width="13" height="13" rx="2"/><path d="M16 5V4Q16 3 14 3H5Q3 3 3 5V14Q3 16 5 16"/></svg></button>
+      </div>
+      <div class="gameInfo">
+        <div class="players"><span id="side"></span><span id="mode"></span></div>
+        <h2 id="status" aria-live="polite"></h2>
+        <p id="detail"></p>
+        <button id="pass" class="primary">Передать ход<svg viewBox="0 0 24 24"><path d="M4 12H20M14 6L20 12L14 18"/></svg></button>
+      </div>
+      <div id="historySection">
+        <h3>История ходов</h3>
+        <div id="history" tabindex="0"></div>
+      </div>
+      <button id="leave" class="plain"><svg viewBox="0 0 24 24"><path d="M20 12H4M10 6L4 12L10 18"/></svg>В меню</button>
+    </section>
+  </main>
+  <div id="toast" role="status" hidden></div>
+  <dialog id="rules">
+    <form method="dialog"><button class="close" aria-label="Закрыть">×</button></form>
+    <h2>Правила игры</h2>
+    <p>Создатель комнаты играет белыми, второй игрок — чёрными. Выберите фигуру, затем отмеченное поле или перетащите фигуру на него.</p>
+    <h3>Серии ходов</h3>
+    <p>У обеих сторон одинаковый лимит. При 1 или 5 ходах очередь переходит автоматически, когда лимит исчерпан. В режиме ∞ можно ходить сколько угодно. После первого хода серии можно нажать «Передать ход».</p>
+    <p>Каждый ход должен быть легальным. Нельзя брать короля или оставлять своего под шахом. <strong>Шах сразу завершает серию.</strong> Соперник обязан снять шах первым ходом. Если продолжать серию нечем, очередь переходит автоматически.</p>
+    <h3>Особые ходы</h3>
+    <p>Для рокировки переместите короля на две клетки к ладье. Король и ладья не должны были ходить, путь должен быть свободен. Нельзя рокироваться из-под шаха, через битое поле или под шах.</p>
+    <p>На последней горизонтали выберите ферзя, ладью, слона или коня. Взятие на проходе доступно только первым ответным ходом, если последним ходом серии пешка прошла две клетки со старта.</p>
+    <h3>Конец партии</h3>
+    <p>Если в начале серии нет легальных ходов, шах означает мат, а отсутствие шаха — пат и ничью. Автоматических ничьих по другим основаниям нет.</p>
+  </dialog>
+  <dialog id="promote" aria-label="Превращение пешки">
+    <h3>Выберите фигуру</h3>
+    <div id="choices"></div>
+    <form method="dialog"><button class="plain">Отмена</button></form>
+  </dialog>
+  <dialog id="confirm">
+    <h2>Вернуться в меню?</h2>
+    <p>Место останется за вами. Для возврата введите код в этой же вкладке. После закрытия вкладки доступ может быть потерян.</p>
+    <form method="dialog"><button class="primary" value="yes">В меню</button><button class="plain">Остаться</button></form>
+  </dialog>
+</body>
+</html>
